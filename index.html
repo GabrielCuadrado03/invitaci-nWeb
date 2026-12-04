@@ -23,13 +23,13 @@ background:radial-gradient(ellipse at 50% 15%,#22427a 0%,#0f2347 42%,var(--pine)
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
 .dust{position:absolute;border-radius:50%;background:var(--gold);animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
-main{position:relative;z-index:1;width:100%;padding:28px 16px;display:grid;place-items:center;min-height:100vh}
+main{position:relative;z-index:1;width:100%;padding:28px 16px;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
 .stage{display:grid;place-items:center;gap:20px;text-align:center;width:100%}
 .intro h1{font:italic 500 clamp(2.1rem,8vw,3.1rem)/1.1 var(--serif);margin:0 0 8px;color:var(--gold2)}
 .intro p{margin:0;font-weight:300;font-size:1.02rem;opacity:.92}
-.env{all:unset;cursor:pointer;display:block;position:relative;width:min(88vw,430px);aspect-ratio:3/2;perspective:1100px;margin-top:14px;transition:transform .9s .55s cubic-bezier(.5,0,.2,1),opacity .6s .75s}
+.env{all:unset;cursor:pointer;display:block;position:relative;--w:min(88vw,430px);width:var(--w);aspect-ratio:3/2;box-sizing:border-box;perspective:1100px;margin-top:14px;transition:transform .9s .55s cubic-bezier(.5,0,.2,1),opacity .6s .75s}
 .env:focus-visible{outline:3px solid var(--gold2);outline-offset:10px;border-radius:8px}
-.env>*{position:absolute;inset:0}
+.env>*{position:absolute;inset:0;box-sizing:border-box}
 .env .back{background:#e3d3ae;border-radius:6px;box-shadow:0 34px 50px -16px #000d,0 0 40px #d9b25f33}
 .env .liner{clip-path:polygon(0 0,100% 0,50% 56%);background:radial-gradient(circle at 50% 20%,#27498a,#07142b)}
 .env .l{clip-path:polygon(0 0,52% 52%,0 100%);background:linear-gradient(120deg,#fcf6e6,#e6d8b6)}
@@ -39,22 +39,26 @@ main{position:relative;z-index:1;width:100%;padding:28px 16px;display:grid;place
 .env .flap svg,.env .orn{width:100%;height:100%;display:block}
 .env .orn{z-index:5;pointer-events:none}
 .env .rim{z-index:6;border:1.5px solid #c9a24d;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px #c9a24d77;border-radius:6px;pointer-events:none}
-.seal{position:absolute;left:50%;top:60%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:7;border-radius:50%;padding:7%;
+.seal{position:absolute;inset:auto;left:50%;top:60%;width:calc(var(--w)*.31);height:calc(var(--w)*.31);transform:translate(-50%,-50%);z-index:7;border-radius:50%;padding:calc(var(--w)*.018);box-sizing:border-box;
 background:radial-gradient(circle at 30% 28%,#fff0b8,#e2bb62 50%,#a67f2c);box-shadow:0 8px 18px #0009,inset 0 0 0 2px #fff6;transition:transform .5s,opacity .4s}
-.seal img{width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 0 0 2px #7a5a1a}
+.seal img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;box-shadow:0 0 0 2px #7a5a1a}
 .hint{font-weight:300;opacity:.9;margin:6px 0 0;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 .opened .env{transform:translateY(60px) scale(.9);opacity:0;pointer-events:none}
 .opened .env .flap{transform:rotateX(180deg);z-index:1}
 .opened .seal{transform:translate(-50%,-90%) scale(1.3);opacity:0}
 .opened .intro,.opened .hint{display:none}
-.card{display:none;width:min(94vw,500px);background:linear-gradient(180deg,#fdf7e8,var(--cream));color:var(--ink);border-radius:8px;padding:12px;position:relative;box-shadow:0 40px 70px -20px #000d,0 0 50px #d9b25f2e;text-align:center}
+.gone .env{display:none}
+main,.stage{grid-template-columns:minmax(0,1fr)}
+html,body{max-width:100%}
+dd,h2,.lead,.close,.intro p,.intro h1{text-wrap:balance}
+.card{display:none;margin-top:56px;scroll-margin-top:72px;width:min(94vw,500px);background:linear-gradient(180deg,#fdf7e8,var(--cream));color:var(--ink);border-radius:8px;padding:12px;position:relative;box-shadow:0 40px 70px -20px #000d,0 0 50px #d9b25f2e;text-align:center}
 .opened .card{display:block;animation:rise 1s .9s both cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.94)}}
 .frame{border:1.5px solid #c9a24d;outline:1px solid #c9a24d88;outline-offset:-6px;border-radius:4px;padding:50px 24px 24px;position:relative}
 .co{position:absolute;width:54px;height:54px;fill:none;stroke:#b8902f;stroke-width:1.3;stroke-linecap:round}
 .co.a{left:8px;top:8px}.co.b{right:8px;top:8px;transform:scaleX(-1)}.co.c{left:8px;bottom:8px;transform:scaleY(-1)}.co.d{right:8px;bottom:8px;transform:scale(-1)}
-.logo{width:92px;height:92px;border-radius:50%;position:absolute;left:50%;top:-46px;transform:translateX(-50%);border:4px solid var(--cream);box-shadow:0 0 0 3px var(--gold),0 8px 18px #0004;background:#fff}
+.logo{width:92px;height:92px;object-fit:cover;border-radius:50%;position:absolute;left:50%;top:-46px;transform:translateX(-50%);border:4px solid var(--cream);box-shadow:0 0 0 3px var(--gold),0 8px 18px #0004;background:#fff}
 .org{margin:30px 0 8px;font:500 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 h2{font:700 clamp(2.1rem,8.5vw,2.8rem)/1.02 var(--serif);margin:0 0 6px;color:var(--pine2)}
 .lead{font:italic 600 1.3rem/1.3 var(--serif);color:var(--red2);margin:0 0 14px}
@@ -75,6 +79,7 @@ dd small{display:block;font:italic 500 1.08rem/1.3 var(--serif);color:#55627d;ma
 .btn.main{background:var(--pine2);border-color:var(--pine2);color:var(--gold2)}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .toast{min-height:1.2em;font-size:.8rem;color:var(--red2);margin:8px 0 0}
+@media(max-width:440px){.co{width:42px;height:42px}.frame{padding:48px 18px 30px}.org{font-size:.72rem}.acts .btn{flex:1 1 40%;justify-content:center}.acts .btn.main{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){#fx *{animation:none!important}.hint{animation:none}*{transition-duration:.01s!important;transition-delay:0s!important}.opened .card{animation:none}}
 </style>
 </head>
@@ -130,8 +135,8 @@ for(i=0;i<14;i++){var s=r(26,90);h+='<i class="bk" style="left:'+r(-4,96)+'%;top
 for(i=0;i<12;i++){h+='<i class="st" style="left:'+r(2,96)+'%;top:'+r(2,96)+'%;--s:'+r(9,20)+'px;animation-duration:'+r(2.5,5)+'s;animation-delay:-'+r(0,5)+'s"></i>'}
 for(i=0;i<30;i++){var d=r(1.5,3.5);h+='<i class="dust" style="background:'+(i%3?'#d9b25f':'#fff')+';left:'+r(0,100)+'%;top:-10px;width:'+d+'px;height:'+d+'px;opacity:'+r(.3,.8)+';animation-duration:'+r(10,22)+'s;animation-delay:-'+r(0,20)+'s;--dx:'+r(-50,50)+'px"></i>'}
 fx.innerHTML=h;
-env.addEventListener("click",function(){app.classList.add("opened");env.setAttribute("aria-hidden","true");env.tabIndex=-1;setTimeout(function(){document.getElementById("card").scrollIntoView({block:"start",behavior:"smooth"})},950)});
-document.getElementById("again").addEventListener("click",function(){app.classList.remove("opened");env.removeAttribute("aria-hidden");env.tabIndex=0;window.scrollTo(0,0);env.focus()});
+env.addEventListener("click",function(){app.classList.add("opened");env.setAttribute("aria-hidden","true");env.tabIndex=-1;setTimeout(function(){app.classList.add("gone");window.scrollTo(0,0)},850)});
+document.getElementById("again").addEventListener("click",function(){app.classList.remove("opened","gone");env.removeAttribute("aria-hidden");env.tabIndex=0;window.scrollTo(0,0);env.focus()});
 document.getElementById("share").addEventListener("click",function(){
 var d={title:"Cena de Navidad · Cooperativa 12 de Mayo",text:"Estás invitado a la cena de Navidad de la Cooperativa 12 de Mayo. Viernes 18 de diciembre, 19:00, El Gran César Hostería.",url:location.href};
 try{if(navigator.share){navigator.share(d);return}}catch(e){}
